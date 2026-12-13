@@ -38,3 +38,19 @@ The shared rules every seat follows are in `team-guidelines.md`. The main points
 4. Test Author writes the suite, and both builders implement in parallel.
 5. Verifier approves or bounces each item. Integrator commits approved items, and the build stays green.
 6. PI Lead checks the result against SPEC.md and closes the job.
+
+## Proof that the service runs offline
+
+Every service the factory delivers ships a `Dockerfile`. Before the lead may close the job, Verifier and then Integrator each clone the committed tree into a scratch folder, `docker build` it, start it with `docker run --network none`, and probe it inside the container with `docker exec`. A service that does not answer there is not done (team rule on "clean container with no outbound network").
+
+## Running unattended
+
+- **Patrol.** A scheduled Band routine wakes Steward every ten minutes. Its message is labelled as automated and carries no instruction about the job; Steward only acts on stalled hand-offs and repeated bounces.
+- **Watchdog.** A local script checks every five minutes that each seat is still connected to Band and restarts any seat that dropped. It never posts in the room.
+- **Time budget.** The job message states the time budget. At 75 percent the lead freezes optional work; at 100 percent it closes the job with what is committed and passes.
+
+## What we reused
+
+- Open-source tools: BAND Desktop and CLI, OpenCode (agent runtime), Colima and Docker (container proof), git.
+- Model: inkling mini (open weights), served on our own NVIDIA DGX Spark.
+- Our own earlier work: the eight mandates and team rules, and a small local harness of check scripts the seats call (status, offline start, page check), all built before kick-off.
