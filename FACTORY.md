@@ -48,6 +48,7 @@ Every service the factory delivers ships a `Dockerfile`. Before the lead may clo
 - **Patrol.** A scheduled Band routine wakes Steward every ten minutes. Its message is labelled as automated and carries no instruction about the job; Steward only acts on stalled hand-offs and repeated bounces.
 - **Watchdog.** A local script checks every five minutes that each seat is still connected to Band and restarts any seat that dropped. It never posts in the room.
 - **Time budget.** The job message states the time budget. At 75 percent the lead freezes optional work; at 100 percent it closes the job with what is committed and passes.
+- **Clean close.** The lead commits the final status line itself, and the integrator leaves no untracked files (each deliverable carries a `.gitignore`). After [DONE] a closing script pauses the patrol, stops the watchdog and exports the room.
 
 ## What we reused
 
