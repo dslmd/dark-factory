@@ -20,6 +20,8 @@ Each seat has a generic mandate (`mandates/*.md`). None of them is written for a
 | Integrator (`integrator`) | Commits approved items and keeps the tree building | PI Lead |
 | Steward (`steward`) | Watches for stalls and repeated bounces; escalates re-scoping to Architect | Architect, PI Lead |
 
+A ninth identity, the room host (`factory-setup-gnjh`), only opens the room before the job is dispatched: the person's start script uses it to create the room and add the first members. It runs no model, sends no messages and does no work, but its participant events are in the room log, so it has a mandate of its own (`Model: none`).
+
 ## Protocol
 
 The shared rules every seat follows are in `mandates/shared/team-guidelines.md`. The main points:
