@@ -22,7 +22,7 @@ Each seat has a generic mandate (`mandates/*.md`). None of them is written for a
 
 ## Protocol
 
-The shared rules every seat follows are in `team-guidelines.md`. The main points:
+The shared rules every seat follows are in `mandates/shared/team-guidelines.md`. The main points:
 
 - **State lives in files, not in memory.** The files are SPEC.md, PLAN.md, HANDOFF.md, REVIEW.md and the commit history.
 - **A hand-off is a work order.** It @mentions only the receiving agent, and it carries the sha256 of every file it hands over. The receiver checks those hashes first.
